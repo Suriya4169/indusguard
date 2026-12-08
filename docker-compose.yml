@@ -1,0 +1,14 @@
+services:
+  indusguard-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: indusguard-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - INDUSGUARD_VLM_BACKEND=heuristic
+      - INDUSGUARD_DEVICE=cpu
+    volumes:
+      - ./data/sops:/app/data/sops:ro
+    restart: unless-stopped
